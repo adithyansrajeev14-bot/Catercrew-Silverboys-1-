@@ -399,7 +399,7 @@ export default function Register() {
         p_consent: true,
         p_weight_kg: null,
         p_id_proof_path: null,
-        p_experience_years: parseFloat(formData.experienceYears) || 0,
+        p_experience_years: Math.max(0, parseInt(formData.experienceYears, 10) || 0),
         p_roles: [],
         p_has_uniform: false,
       }
@@ -1172,20 +1172,21 @@ export default function Register() {
 
           <div>
             <label className="block text-sm font-semibold text-gray-800 mb-1.5">
-              Catering Experience (Years) <span className="text-emerald-600">*</span>
+              Number of Works <span className="text-emerald-600">*</span>
             </label>
             <input
               type="number"
               name="experienceYears"
               min="0"
-              max="40"
-              step="0.5"
+              max="5000"
+              step="1"
+              placeholder="e.g. 10"
               value={formData.experienceYears}
               onChange={handleChange}
               className="w-full sm:w-1/2 px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-emerald-600 focus:outline-none text-base"
             />
             <p className="text-xs text-gray-400 mt-1">
-              Enter 0 if this is your first time working in catering events.
+              Enter the number of catering works you have completed (0 if this is your first time).
             </p>
           </div>
         </div>

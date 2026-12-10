@@ -117,7 +117,7 @@ export default function AdminStaffVerificationModal({ worker, onClose, onRefresh
                 </span>
               </h2>
               <p className="text-xs text-gray-400">
-                {worker.district} • {worker.height_cm || 175} cm • {worker.experience_years || 2} yrs experience
+                {worker.district} • {worker.height_cm || 175} cm • {worker.experience_years ?? 0} {Number(worker.experience_years) === 1 ? 'work' : 'works'}
               </p>
             </div>
           </div>

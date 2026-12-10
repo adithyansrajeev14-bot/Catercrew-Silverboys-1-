@@ -612,7 +612,7 @@ export default function Admin() {
       'Willing to Travel',
       'DOB',
       'Height (cm)',
-      'Experience (Yrs)',
+      'Number of Works',
       'Emergency Contact',
       'Emergency Phone',
       'Registered At',
@@ -1282,7 +1282,7 @@ export default function Admin() {
                             <div>
                               <p className="font-bold text-white">{w.full_name}</p>
                               <p className="text-xs text-gray-400">
-                                {w.height_cm} cm • {w.experience_years} yrs exp
+                                {w.height_cm} cm • {w.experience_years ?? 0} {Number(w.experience_years) === 1 ? 'work' : 'works'}
                               </p>
                             </div>
                           </div>
@@ -1524,9 +1524,9 @@ export default function Admin() {
               {/* Experience only */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3 bg-gray-800/80 border border-gray-700/60 rounded-xl">
-                  <span className="text-xs text-gray-400 block font-medium">Catering Experience</span>
+                  <span className="text-xs text-gray-400 block font-medium">Work Experience (Number of Works)</span>
                   <span className="font-semibold text-white">
-                    {selectedWorker.experience_years} years
+                    {selectedWorker.experience_years ?? 0} {Number(selectedWorker.experience_years) === 1 ? 'work' : 'works'}
                   </span>
                 </div>
               </div>
